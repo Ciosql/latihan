@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>arman portofolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0f0f1a;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* scroll */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1a2e;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #464646;
+            border-radius: 10px;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            background: rgba(15, 15, 26, 0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+        }
+         .logo {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #958361, #cb880b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            transition: 0.3s;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #B67C10;
+        }
+
+        .login-btn {
+            background: linear-gradient(135deg, #b20f0f, #9f711c);
+            padding: 8px 28px;
+            border-radius: 30px;
+            color: #0ebcd7 !important;
+        }
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px #B67C10;
+        }
+
+        /* ============ HERO SLIDER SECTION ============ */
+        .hero-slider {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .slider-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.8s ease-in-out, visibility 0.8s ease-in-out;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+        }
+                /* Slide Backgrounds */
+        .slide-1 {
+            background: linear-gradient(135deg, #000000 0%, #471e88 100%);
+        }
+        .slide-2 {
+            background: linear-gradient(135deg, #000000 0%, #0a0047 100%);
+        }
+        .slide-3 {
+            background: linear-gradient(135deg, #00184a 0%, #000000 100%);
+        }
+         /* Slide Content */
+        .slide-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 120px 10% 60px;
+            flex-wrap: wrap;
+            gap: 50px;
+            height: 100%;
+        }
+
+        .slide-text {
+            flex: 1;
+            min-width: 300px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .slide-text h3 {
+            font-size: 18px;
+            color: #cdcdcd  ;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+
+        .slide-text h1 {
+            font-size: 60px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            font-weight: 700;
+        }
+
+        .slide-text h1 span {
+            background: linear-gradient(135deg, #a37725, #C48001);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .slide-text p {
+            color: #b8c6db;
+            font-size: 18px;
+            margin-bottom: 35px;
+            line-height: 1.6;
+        }
+
+        .slide-image {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+            animation: fadeInRight 0.8s ease-out;
+        }
+
+        .slide-image img {
+            max-width: 100%;
+            border-radius: 30px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Arman tsarukyan class.</div>
+        <div class="nav-links">
+            <a href="sambo">Sambo</a>
+            <a href="#jiu-jiutsu">Jiu-jiutsu</a>
+            <a href="#wrestling">Wrestling</a>
+            <a href="#Mma">Mma</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+    <section id="case" class="hero-slider">
+        <div class="slider-container">
+            <!-- Slide 1 -->
+            <div class="slide slide-1 active">
+                <div class="slide-content">
+                    <div class="slide-text">
+                        <h3>WELCOME TO MY COMBAT CLASS</h3>
+                        <h1>Hi, I'm <span>Arman tsarukyan</span></h1>
+                        <h1 style="font-size: 40px;">Web For mma class</h1>
+                        <p> we open this class for 1-40 years old </p>
+                        <div class="btn-group">
+                            <a href="#projects" class="btn-primary">View Training</a>
+                            <a href="#contact" class="btn-outline">Live class</a>
+                        </div>
+                    </div>
+                    <div class="slide-image">
+                        <img src="image/UFC’s Arman Tsarukyan Punches Fan In The Face While Walking To Octagon During UFC 300.jpeg" alt="Developer">
+                    </div>
+                </div>      
+            </div>
+         <!-- Slide 2 -->
+            <div class="slide slide-2">
+                <div class="slide-content">
+                    <div class="slide-text">
+                        <h3>Im Arman</h3>
+                        <h1>I Build <span>Amazing</span></h1>
+                        <h1 style="font-size: 40px;">This time for start fighting</h1>
+                        <p>We must to destroyer whos in my way</p>
+                        <div class="btn-group">
+                            <a href="#skills" class="btn-primary">My Skills</a>
+                            <a href="#contact" class="btn-outline">Hire Me</a>
+                        </div>
+                    </div>
+                    <div class="slide-image">
+                        <img src="image/MMA weekend takeaways_ Tsarukyan is the total package, Bones and Ngannou have epic face-off i_.jpeg" alt="Developer">
+                    </div>
+                </div>
+            </div>
+             <!-- Slide 3 -->
+            <div class="slide slide-3">
+                <div class="slide-content">
+                    <div class="slide-text">
+                        <h3>MY SKILL</h3>
+                        <h1>The youngest <span>I am ufc wrestler player</span></h1>
+                        <h1 style="font-size: 40px;">Mma,jiu-jiutsu,sambo,wrestler</h1>
+                        <p>We open class at sunday for sambo mma jiu jiutsu wrestler</p>
+                        <div class="btn-group">
+                            <a href="#projects" class="btn-primary">Training</a>
+                            <a href="#contact" class="btn-outline">Let's Talk</a>
+                        </div>
+                    </div>
+                    <div class="slide-image">
+                        <img src="image/Arman Tsarukyan will not get sued for punching a fan in attendance.jpeg" alt="Achievements">
+                    </div>
+                </div>
+            </div>
+             
+            <div class="slider-arrow prev-arrow" id="prevSlide">
+                <i class="fas fa-chevron-left"></i>
+            </div>
+            <div class="slider-arrow next-arrow" id="nextSlide">
+                <i class="fas fa-chevron-right"></i>
+            </div>
+
+            
+            <div class="slider-dots" id="sliderDots">
+                <div class="dot active" data-slide="0"></div>
+                <div class="dot" data-slide="1"></div>
+                <div class="dot" data-slide="2"></div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-bar" id="progressBar"></div>
+            <!-- Skills Section -->
+    <section id="skills" class="skills">
+        <h2 class="section-title">My <span>Skills</span></h2>
+        <div class="skills-grid">
+            <div class="skill-card"><i class="fab fa-html5"></i><h3>Triangle choke</h3></div>
+            <div class="skill-card"><i class="fab fa-css3-alt"></i><h3>Armbar</h3></div>
+            <div class="skill-card"><i class="fab fa-js"></i><h3>Guilitone</h3></div>
+            <div class="skill-card"><i class="fab fa-react"></i><h3>rear naked choke</h3></div>
+            <div class="skill-card"><i class="fab fa-python"></i><h3>arm triangle</h3></div>
+            <div class="skill-card"><i class="fab fa-figma"></i><h3>heel knocks</h3></div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="live" class="projects">
+        <h2 class="section-title">Featured <span>Projects</span></h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-img">🧠</div>
+                <div class="project-info">
+                    <h3>Smart study Lineup</h3>
+                    <p>Best choice no1.</p>
+                    <div class="project-tech"><span>React</span><span>Asman</span></div>
+                    <a href="#" class="project-link">Live Demo →</a>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-img">🔫</div>
+                <div class="project-info">
+                    <h3>open study for kids</h3>
+                    <p>we sell acsesorries mma.</p>
+                    <div class="project-tech"><span>Next.js</span><span>MongoDB</span></div>
+                    <a href="#" class="project-link">Live Demo →</a>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-img">💻</div>
+                <div class="project-info">
+                    <h3>Laptop App</h3>
+                    <p>Cross-platform mobile app for task management.</p>
+                    <div class="project-tech"><span>Flutter</span><span>Firebase</span></div>
+                    <a href="#" class="project-link">Live Demo →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About  -->
+    <section id="training" class="about">
+        <div class="about-content">
+            <h2>About <span style="color:#B67C10">trainner</span></h2>
+            <p>We have a big dream in octagon</p>
+            <p>My journey in tech started when I built my first website at 15. Since then, I've worked with startups, agencies, and established companies to bring their ideas to life.</p>
+            <div class="stats">
+                <div class="stat"><h4>5+</h4><p>Years</p></div>
+                <div class="stat"><h4>50+</h4><p>Projects</p></div>
+                <div class="stat"><h4>30+</h4><p>Clients</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact">
+        <h2>Let's <span style="color:#B67C10">Work</span> Together</h2>
+        <p>Have a project in mind? Let's discuss with me.</p>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-github"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-dribbble"></i></a>
+        </div>
+        <a href="Armantsarukyan@yahoo.com" class="btn-primary" style="display: inline-block;">hello@example.com</a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2024 Creative Developer. All rights reserved.</p>
+    </footer>
+        </div>
+    </section>
+</body>
+</html>
